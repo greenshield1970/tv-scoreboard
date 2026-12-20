@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           for i in 00 01 02 03 04 05 06 07 08; do test -f "parts/gpart.$i" || { echo "missing $i"; exit 0; }; done
-          cat parts/gpart.00 parts/gpart.01 parts/gpart.02 parts/gpart.03 parts/gpart.04 parts/gpart.05 parts/gpart.06 parts/gpart.07 parts/gpart.08 | base64 -d | gunzip > index.html
+          for i in 00 01 02 03 04 05 06 07 08; do tail -n +2 "parts/gpart.$i"; done | tr -d '\n' | base64 -d | gunzip > index.html
           echo "fb99e9dcc5fc56c2e5d5e6e057154ca8d1239154772a40a25cf36c524c3db538  index.html" | sha256sum -c -
           git config user.name "Freebuff"
           git config user.email "cloud@freebuff.local"
